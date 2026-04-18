@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Jana 💖</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: Arial;
+    background: linear-gradient(270deg, #ffb6c1, #ffc0cb, #ffe4e1);
+    background-size: 600% 600%;
+    animation: bgMove 8s infinite alternate;
+}
+
+/* background animation */
+@keyframes bgMove {
+    0% {background-position: left;}
+    100% {background-position: right;}
+}
+
+/* pages */
+.page {
+    width: 100vw;
+    height: 100vh;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    flex-direction: column;
+}
+
+.active {
+    display: flex;
+}
+
+/* card */
+.box {
+    background: rgba(255,255,255,0.95);
+    padding: 25px;
+    border-radius: 20px;
+    width: 85%;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* buttons */
+button {
+    margin-top: 15px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #ff4d6d;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+/* heart button */
+.heartBtn {
+    font-size: 45px;
+    background: none;
+    border: none;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% {transform: scale(1);}
+    50% {transform: scale(1.2);}
+    100% {transform: scale(1);}
+}
+
+/* typing cursor */
+#text::after {
+    content: "|";
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    50% {opacity: 0;}
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+    <div class="box">
+        <h1>💖 For Jana 💖</h1>
+        <p>A small surprise made just for you 😏</p>
+
+        <button onclick="nextPage()">Open Message 💬</button>
+        <br>
+
+        <!-- YouTube :contentReference[oaicite:0]{index=0} -->
+        <button class="heartBtn" onclick="openYouTube()">💖</button>
+    </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+    <div class="box">
+        <div id="text"></div>
+    </div>
+</div>
+
+<script>
+
+// YouTube
+function openYouTube() {
+    window.open("https://www.youtube.com/@amrdiab", "_blank");
+}
+
+// page switch
+function nextPage() {
+    document.getElementById("page1").classList.remove("active");
+    document.getElementById("page2").classList.add("active");
+    typeText();
+}
+
+// typing effect
+let text = `Jana… okay I might not be totally wrong 😏
+but I’m used to being the gentleman who apologizes first 🤷‍♂️
+so yeah… I’m sorry 💖
+
+بس برضو 😄
+كان لازم تتأكدي من مصادرك قبل أي حكم 😌
+
+anyway… no hard feelings ✨`;
+
+let i = 0;
+
+function typeText() {
+    if (i < text.length) {
+        document.getElementById("text").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeText, 40);
+    }
+}
+
+</script>
+
+</body>
+</html>
